@@ -1,0 +1,11 @@
+# Docker Compose is no longer used for Arweave
+# We now use ArLocal (Node.js-based) for a lighter-weight local Arweave gateway
+# See backend/arweave/start-arlocal.sh and package.json for ArLocal setup
+#
+# To start ArLocal:
+#   cd backend/arweave && npm run arlocal:start
+#   or
+#   ./scripts/deployment/deploy-arlocal.sh
+#
+# For more info, see: https://github.com/textury/arlocal
+

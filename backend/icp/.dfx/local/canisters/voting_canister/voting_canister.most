@@ -1,0 +1,27 @@
+// Version: 1.0.0
+type HeaderField__374318005 = {name : Text; value : Text};
+type HttpRequest__452053065 =
+  {
+    body : ?Blob;
+    headers : [HeaderField__374318005];
+    method : Text;
+    transform :
+      ?{
+         context : Blob;
+         function :
+           shared query HttpTransformArgs__861200502 ->
+             async HttpResponse__856720980
+       };
+    url : Text
+  };
+type HttpResponse__856720980 =
+  {body : [Nat8]; headers : [HeaderField__374318005]; status : Nat};
+type HttpTransformArgs__861200502 =
+  {context : Blob; response : HttpResponse__856720980};
+actor {
+  stable IC :
+    actor {
+      http_request :
+        shared HttpRequest__452053065 -> async HttpResponse__856720980
+    }
+};

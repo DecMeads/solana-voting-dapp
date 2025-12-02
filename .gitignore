@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+target/
+.anchor/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test ledger
+test-ledger/
+
+# ArLocal
+arlocal.pid
+arlocal.log
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+

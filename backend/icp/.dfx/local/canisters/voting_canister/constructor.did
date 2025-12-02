@@ -1,0 +1,41 @@
+type VoterId = text;
+type VoteOption = nat;
+type Result_2 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: record {
+         no: nat;
+         root: MerkleRoot;
+         uri: text;
+         yes: nat;
+       };
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: MerkleRoot;
+ };
+type ProposalId = text;
+type MerkleRoot = vec nat8;
+service : {
+  getMerkleRoot: (proposalId: ProposalId) -> (opt MerkleRoot) query;
+  getProposalState: (proposalId: ProposalId) ->
+   (opt
+     record {
+       isFinalized: bool;
+       merkleRoot: MerkleRoot;
+       noVotes: nat;
+       storageUri: text;
+       voteCount: nat;
+       yesVotes: nat;
+     }) query;
+  initializeProposal: (proposalId: ProposalId) -> (Result_2);
+  orchestrate: (proposalId: ProposalId) -> (Result_1);
+  processVote: (proposalId: ProposalId, voter: VoterId, option:
+   VoteOption) -> (Result);
+}

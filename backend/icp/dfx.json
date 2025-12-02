@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "canisters": {
+    "voting_canister": {
+      "main": "src/voting_canister/main.mo",
+      "type": "motoko"
+    }
+  },
+  "networks": {
+    "local": {
+      "bind": "127.0.0.1:4943",
+      "type": "ephemeral"
+    },
+    "ic": {
+      "providers": ["https://ic0.app"]
+    }
+  }
+}
